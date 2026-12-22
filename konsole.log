@@ -1,0 +1,260 @@
+[32m[16:53:28.579] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.259, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
+[m[32m[16:53:28.582] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS 
+[m[32m[16:53:28.584] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure 
+[m[32m[16:53:28.770] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
+[m[32m[16:53:28.816] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/lauf/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
+[m[32m[16:53:29.154] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.259:server] 
+[m[32m[16:53:29.180] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.259-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-universal.jar]], reader: mod manifest] 
+[m[32m[16:53:29.190] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1001614-8345326.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.194] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1015100-8894736.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.197] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1015112-5954804.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.200] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1015123-5924482.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.203] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1130916-8701933.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.205] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1203668-8925499.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.211] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1314084-8123167.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.214] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1329597-9234710.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.227] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1363109-8728488.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.230] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1369265-9122656.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.232] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-1637623-8576077.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.236] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-225608-5830452.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.240] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-238086-8843626.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-289412-8885017.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-309927-6529130.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.248] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-314906-8791113.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.251] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-324973-7887320.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.253] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-331746-8589741.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.256] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-348521-5729127.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.258] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-388172-8893490.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.261] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-404465-9008089.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.263] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-404468-8724782.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.265] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-416294-8218748.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.267] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-419699-8492726.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.269] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-438447-8592330.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.272] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-485681-6383261.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.274] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-495476-9130151.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.276] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-511765-7064305.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.281] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-551586-8931182.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.284] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-693313-9113612.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.286] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-923100-8719390.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.288] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-941573-8448640.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.290] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cf-955605-6483943.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.293] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "pferdeanzeige-1.18.1.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[32m[16:53:29.295] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "skyrings-1.6.2.jar" [locator: {mods folder locator at /home/runner/lauf/mods}, reader: mod manifest] 
+[m[33m[16:53:29.441] [main/WARN] [selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: betteradvancedtooltips. Using Mod File: /home/runner/lauf/mods/cf-1637623-8576077.jar 
+[m[32m[16:53:29.442] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 4 dependencies adding them to mods collection 
+[m[32m[16:53:29.442] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.259-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:53:29.442] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "animated-gif-lib-for-java-animated-gif-lib-1.7.jar" [parent: cf-238086-8843626.jar, locator: jarinjar] 
+[m[32m[16:53:29.442] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "tiny-java-server-1.0.0-build.33.jar" [parent: cf-238086-8843626.jar, locator: jarinjar] 
+[m[32m[16:53:29.442] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.259.jar" [parent: neoforge-21.1.259-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:53:29.445] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		All The Heads 21.1.2 (alltheheads)
+		Architectury 13.0.11 (architectury)
+		Better Advanced Tooltips 2101.1.0-build.5 (betteradvancedtooltips)
+		Bosses of Mass Destruction 1.3.3 (bosses_of_mass_destruction)
+		Bosses'Rise 2.1.2 (block_factorys_bosses)
+		Callable Horses 2.0.0 (callablehorses)
+		Cerbons API 1.3.0 (cerbons_api)
+		Chunky 1.4.23 (chunky)
+		Cloth Config v15 API 15.0.140 (cloth_config)
+		CorgiLib 5.0.0.10 (corgilib)
+		Curios API 9.5.1+1.21.1 (curios)
+		Data Anchor 2.0.0.17 (dataanchor)
+		Dungeon Crawl 2.3.17 (dungeoncrawl)
+		EifelCraft Pferdeanzeige 1.18.1 (pferdeanzeige)
+		Enhanced Celestials 6.0.2.6 (enhancedcelestials)
+		FTB Chunks 2101.1.22 (ftbchunks)
+		FTB Library 2101.1.37 (ftblibrary)
+		FTB Quests 2101.1.36 (ftbquests)
+		FTB Teams 2101.1.11 (ftbteams)
+		GeckoLib 4 4.9.3 (geckolib)
+		Graveyard Galore 21.1.2 (graveyard_galore)
+		Jurassic Saga 0.2.3 (jurassicsaga)
+		Just Utilities 21.1.2 (justutilities)
+		KubeJS 2101.7.2-build.377 (kubejs)
+		L_Ender's Cataclysm 1.21.1 3.33 (cataclysm)
+		lionfishapi 3.1 (lionfishapi)
+		Minecraft 1.21.1 (minecraft)
+		Multiworld 1.21.1 (multiworld)
+		NeoForge 21.1.259 (neoforge)
+		Puzzles Lib 21.1.64 (puzzleslib)
+		Rhino 2101.2.7-build.85 (rhino)
+		SkyRings 1.6.2 (skyrings)
+		Traveler's Lib 1.0 (travelers)
+		WorldEdit 7.3.8+6939-7d32b45 (worldedit)
+		YUNG's API 1.21.1-NeoForge-5.1.9 (yungsapi)
+		YUNG's Better Dungeons 1.21.1-NeoForge-5.1.4 (betterdungeons)
+		YUNG's Better Jungle Temples 1.21.1-NeoForge-3.1.2 (betterjungletemples) 
+[m[32m[16:53:30.298] [main/INFO] [mixin/]: Compatibility level set to JAVA_17 
+[m[32m[16:53:30.300] [main/INFO] [mixin/]: Compatibility level set to JAVA_21 
+[m[32m[16:53:30.424] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
+[m[33m[16:53:30.522] [main/WARN] [mixin/]: Reference map 'betterdungeons.refmap.json' for betterdungeons.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.523] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.523] [main/WARN] [mixin/]: Reference map 'callablehorses.refmap.json' for callablehorses.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.524] [main/WARN] [mixin/]: Reference map 'callablehorses.refmap.json' for callablehorses.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.526] [main/WARN] [mixin/]: Reference map 'lionfishapi.refmap.json' for lionfishapi.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.527] [main/WARN] [mixin/]: Reference map 'cataclysm.refmap.json' for cataclysm.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.527] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.528] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.542] [main/WARN] [mixin/]: Reference map 'yungsapi.refmap.json' for yungsapi.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.542] [main/WARN] [mixin/]: Reference map 'justutilities.refmap.json' for justutilities.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.543] [main/WARN] [mixin/]: Reference map 'worldedit-neoforge.mixins.refmap.json' for worldedit-neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.559] [main/WARN] [mixin/]: Reference map 'jurassicsaga.refmap.json' for jurassicsaga.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[16:53:30.560] [main/WARN] [mixin/]: Reference map 'betterjungletemples.refmap.json' for betterjungletemples.mixins.json could not be read. If this is a development environment you can ignore this message 
+[mWARN StatusConsoleListener Advanced terminal features are not available in this environment
+[16:53:32] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[16:53:33] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/main/Main for invalid dist DEDICATED_SERVER
+[16:53:40] [main/ERROR] [Just Utilities/]: cpw.mods.niofs.union.UnionFileSystem$NoSuchFileException: /fixed_data/graveyard_galore/items
+[16:53:40] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.259, for MC 1.21.1
+[16:53:40] [modloading-worker-0/INFO] [Dungeon Crawl/]: Here we go! Launching Dungeon Crawl 2.3.17...
+[16:53:40] [modloading-worker-0/INFO] [KubeJS/]: Loading vanilla registries...
+[16:53:40] [modloading-worker-0/INFO] [KubeJS/]: Looking for KubeJS plugins...
+[16:53:40] [modloading-worker-0/INFO] [KubeJS/]: Found plugin source kubejs
+[16:53:40] [modloading-worker-0/WARN] [KubeJS/]: Plugin dev.latvian.mods.kubejs.plugin.builtin.BuiltinKubeJSClientPlugin does not load on server side, skipping
+[16:53:40] [modloading-worker-0/INFO] [KubeJS/]: Done in 17.56 ms
+[16:53:40] [modloading-worker-0/INFO] [Travelers Lib/]: Handlers present in jar: [V1_21_1]
+[16:53:40] [modloading-worker-0/INFO] [Travelers Lib/]: Activated handler: collinvht.travelers.handler.v1211.Handler1211
+[16:53:40] [modloading-worker-0/INFO] [Travelers Lib/]: Registered travelers config for auto-sync function
+[16:53:40] [modloading-worker-0/INFO] [Travelers Lib/]: Registered jurassicsaga config for auto-sync function
+[16:53:40] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for puzzleslib:common
+[16:53:41] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/lauf/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23152!/assets/.mcassetsroot' uses unexpected schema
+[16:53:41] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/lauf/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23152!/data/.mcassetsroot' uses unexpected schema
+[16:53:41] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for alltheheads:common
+Multiworld init
+[16:53:41] [modloading-worker-0/INFO] [Puzzles Lib/]: Dispatching loading event for config alltheheads-common.toml
+[16:53:41] [modloading-worker-0/INFO] [KubeJS Startup/]: Loaded script startup_scripts:schattensplitter_items.js in 0.128 s
+[16:53:41] [modloading-worker-0/INFO] [KubeJS Startup/]: Loaded script startup_scripts:schattenwelt_bloecke.js in 0.017 s
+[16:53:41] [modloading-worker-0/INFO] [KubeJS Startup/]: Loaded 2/2 KubeJS startup scripts in 0.584 s with 0 errors and 0 warnings
+[16:53:41] [modloading-worker-0/INFO] [KubeJS Startup/]: Validated 0 files in kubejs/data/ in 1ms
+[16:53:43] [modloading-sync-worker/INFO] [KubeJS Startup/]: [Schattenwelt] Portalbloecke registriert
+[16:53:45] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Starting version check at https://curseupdate.com/495476/puzzleslib?ml=neoforge
+[16:53:45] [modloading-worker-0/INFO] [co.sk.wo.ex.pl.PlatformManager/]: Got request to register class com.sk89q.worldedit.neoforge.NeoForgePlatform with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@2f53a1ec]
+[16:53:45] [modloading-worker-0/INFO] [co.sk.wo.ne.NeoForgeWorldEdit/]: WorldEdit for NeoForge (version 7.3.8+6939-7d32b45) is loaded
+[16:53:45] [modloading-sync-worker/INFO] [CorgiLib/]: Initializing network...
+[16:53:45] [modloading-sync-worker/INFO] [CorgiLib/]: Initialized network!
+[16:53:45] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[16:53:46] [main/INFO] [minecraft/MinecraftServer]: Found new data pack file/eifelcraft_blutmond, loading it automatically
+[16:53:46] [main/INFO] [minecraft/MinecraftServer]: Found new data pack file/eifelcraft_schattenwelt, loading it automatically
+[16:53:46] [main/INFO] [minecraft/MinecraftServer]: Found new data pack mod/yungsapi:locate_replacer, loading it automatically
+[16:53:46] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Found status: OUTDATED Current: 21.1.64 Target: 21.1.66
+[16:53:46] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [alltheheads] Starting version check at https://api.modrinth.com/updates/Ax17wp3L/forge_updates.json?neoforge=only
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:blutmond.js#129: Loaded Java class 'net.minecraft.network.chat.Component'
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:blutmond.js#1113: Loaded Java class 'net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent'
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:blutmond.js#1120: Loaded Java class 'net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent'
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:blutmond.js#1132: [Blutmond] Skript Version 2.2 geladen
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded script server_scripts:blutmond.js in 0.068 s
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:darkness.js#286: Loaded Java class 'net.neoforged.neoforge.event.level.BlockEvent$PortalSpawnEvent'
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded script server_scripts:darkness.js in 0.012 s
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:flugpferde.js#3504: Loaded Java class 'net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent'
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:flugpferde.js#3578: Loaded Java class 'net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent'
+[16:53:46] [main/INFO] [KubeJS Server/]: server_scripts:flugpferde.js#4369: [Flugpferd] Skript Version 7.8 geladen
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded script server_scripts:flugpferde.js in 0.086 s
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded script server_scripts:schattenlabyrinth.js in 0.006 s
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded script server_scripts:schattenlabyrinth_daten.js in 0.002 s
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded script server_scripts:schattensplitter.js in 0.001 s
+[16:53:46] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [alltheheads] Found status: UP_TO_DATE Current: 21.1.2 Target: null
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded script server_scripts:schattenwelt.js in 0.031 s
+[16:53:46] [main/INFO] [KubeJS Server/]: Loaded 7/7 KubeJS server scripts in 0.239 s with 0 errors and 0 warnings
+[16:53:47] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[16:53:47] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[16:53:48] [Worker-Main-2/INFO] [co.sk.wo.ex.pl.PlatformCommandManager/]: Registering commands with com.sk89q.worldedit.neoforge.NeoForgePlatform
+[16:53:48] [Worker-Main-3/WARN] [GeckoLib/]: Unsupported geometry json version: 1.21.0 for model block_factorys_bosses:geo/entity/sandworm.geo.json. Supported versions: 1.12.0. Remove any rotated face UVs and re-export the model to fix
+[16:53:48] [main/WARN] [minecraft/MappedRegistry]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:block] are present in data pack: cataclysm:needs_black_steel_tool, cataclysm:needs_monstrosity_tool
+[16:53:48] [main/INFO] [KubeJS Server/]: Processing recipes...
+[16:53:48] [main/INFO] [KubeJS Server/]: Initializing recipe event...
+[16:53:49] [main/INFO] [KubeJS Server/]: Found 2,540 recipes (skipped 0) in 314.8 ms
+[16:53:49] [main/INFO] [KubeJS Server/]: Posted recipe events in 32 ms
+[16:53:49] [main/INFO] [KubeJS Server/]: KubeJS modifications to recipe manager finished in 18.02 ms
+[16:53:49] [main/INFO] [minecraft/RecipeManager]: Loaded 2551 recipes
+[16:53:49] [main/INFO] [KubeJS Server/]: Added 11 recipes, removed 0 recipes, modified 0 recipes, with 0 failed recipes taking 486 ms in total
+[16:53:49] [main/INFO] [minecraft/AdvancementTree]: Loaded 2477 advancements
+[16:53:49] [main/INFO] [Curios API/]: Loaded 15 curio slots
+[16:53:49] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[16:53:49] [main/INFO] [Dungeon Crawl/]: Loading data...
+[16:53:49] [main/INFO] [Dungeon Crawl/]: Done.
+[16:53:49] [main/WARN] [minecraft/MappedRegistry]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:block] are present in data pack: cataclysm:needs_black_steel_tool, cataclysm:needs_monstrosity_tool
+[16:53:50] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[16:53:50] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[16:53:50] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[16:53:50] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[16:53:51] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[16:53:51] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[16:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[16:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[16:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[16:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[16:53:51] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[16:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[16:53:51] [Server thread/INFO] [KubeJS Server/]: Server resource reload complete!
+[16:53:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[16:53:52] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[16:53:52] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 626 ms
+[16:53:52] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.405s)! For help, type "help"
+[16:53:52] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+=== START ok 26 s
+[16:53:56] [Server thread/INFO] [KubeJS Server/]: [Darkness] Skript Version 1.0 geladen
+[16:53:56] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Skript Version 0.3a geladen
+=== # Migration und Einzelteile
+>>> schattenwelt aufbauen
+[16:53:58] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Lade Vorhof und Tresor ...
+[16:54:01] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Vorhof und Friedhof stehen, Tresor bereit.
+>>> schattenwelt labyrinth 1
+[16:54:03] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Instanz 1 geoeffnet: Portal test_1, Dungeon labyrinth, Platz 0 (Befehl)
+[16:54:03] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Labyrinth Ring 1: wird gebaut ...
+[16:54:06] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Instanz 1 aufgebaut (Versuch 1), 14 Bausteine, 15 Gegnerplaetze
+>>> schattenwelt pruefen
+[16:54:15] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Pruefung Tempel der Wurzeln: Bosstor nach 178 Schritten, Raeume 15 von 15 ok, 2098 Stellen
+>>> execute in eifelcraft:schattenwelt as @e[type=minecraft:skeleton,limit=1] run data get entity @s HandItems
+>>> execute in eifelcraft:schattenwelt as @e[type=minecraft:bogged,limit=1] run data get entity @s HandItems
+[16:54:16] [Server thread/INFO] [minecraft/MinecraftServer]: Bogged has the following entity data: [{count: 1, id: "minecraft:bow"}, {}]
+>>> execute in eifelcraft:schattenwelt if entity @e[tag=sw_mob]
+[16:54:16] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 11
+>>> execute in eifelcraft:schattenwelt run forceload add 300 300 340 340
+[16:54:16] [Server thread/INFO] [minecraft/MinecraftServer]: Marked 16 chunks in eifelcraft:schattenwelt from [18, 18] to [21, 21] to be force loaded
+>>> execute in eifelcraft:schattenwelt run place template eifelcraft:labyrinth/jungle/tsaal 304 100 304
+[16:54:19] [Server thread/INFO] [minecraft/MinecraftServer]: Loaded template "eifelcraft:labyrinth/jungle/tsaal" at 304, 100, 304
+>>> execute in eifelcraft:schattenwelt run place template eifelcraft:labyrinth/jungle/kiste 320 100 304
+[16:54:19] [Server thread/INFO] [minecraft/MinecraftServer]: Loaded template "eifelcraft:labyrinth/jungle/kiste" at 320, 100, 304
+>>> execute in eifelcraft:schattenwelt run data get block 311 103 311
+[16:54:19] [Server thread/INFO] [minecraft/MinecraftServer]: 311, 103, 311 has the following block data: {TrackedData: {}, required_player_range: 12, normal_config: {loot_tables_to_eject: [{data: "eifelcraft:ring1/trial_fernkampf", weight: 1}], spawn_potentials: [{data: {entity: {id: "minecraft:skeleton"}}, weight: 1}, {data: {entity: {id: "minecraft:bogged"}}, weight: 1}]}, x: 311, y: 103, spawn_data: {entity: {id: "minecraft:bogged"}}, z: 311, id: "minecraft:trial_spawner", ominous_config: {loot_tables_to_eject: [{data: "eifelcraft:ring1/trial_fernkampf", weight: 1}], simultaneous_mobs: 3.0f, spawn_potentials: [{data: {entity: {id: "minecraft:skeleton"}}, weight: 1}, {data: {entity: {id: "minecraft:bogged"}}, weight: 1}], total_mobs: 8.0f}}
+>>> execute in eifelcraft:schattenwelt run data get block 327 105 316
+[16:54:20] [Server thread/INFO] [minecraft/MinecraftServer]: 327, 105, 316 has the following block data: {LootTable: "eifelcraft:ring1/kiste", TrackedData: {}, x: 327, y: 105, z: 316, id: "minecraft:chest", LootTableSeed: -4448523940469706605L}
+>>> schattenwelt labyrinth 8
+[16:54:20] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Instanz 1 zurueckgesetzt (befehl), kein Cooldown
+[16:54:20] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Instanz 2 geoeffnet: Portal test_1, Dungeon labyrinth, Platz 1 (Befehl)
+[16:54:20] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Labyrinth Ring 8: wird gebaut ...
+[16:54:22] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Platz 0 ist geraeumt
+[16:54:24] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Instanz 2 aufgebaut (Versuch 1), 18 Bausteine, 27 Gegnerplaetze
+>>> schattenwelt pruefen
+[16:54:34] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Pruefung Knochenschlucht: Bosstor nach 175 Schritten, Raeume 19 von 19 ok, 2719 Stellen
+>>> schattenwelt reset alle
+[16:54:34] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Instanz 2 zurueckgesetzt (befehl), kein Cooldown
+[16:54:34] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Zurueckgesetzt: test_1, test_2 (ohne Cooldown, auch die Spieler-Cooldowns).
+[16:54:36] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Platz 1 ist geraeumt
+>>> schattenwelt status
+[16:54:47] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Schattenwelt 0.3a | Uhr 51 s | Vorhof ja | Tresor ja | Friedhof versiegelt | Dimension da
+[16:54:47] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Spawn-Portal: kein Rahmen gesetzt
+[16:54:47] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] test_1: frei (kein Rahmen)
+[16:54:47] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] test_2: frei (kein Rahmen)
+[16:54:47] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Graeber: 0
+[16:54:47] [Server thread/INFO] [KubeJS Server/]: [Schattenwelt] Ring 1: 0/2 frei, 0/2 geladen, Ringboss noch nie besiegt | schattenvogt (versiegelt) [kein Altar] moderfuerst (versiegelt) [kein Altar]
+>>> kubejs errors server
+[16:54:47] [Server thread/INFO] [minecraft/MinecraftServer]: A player is required to run this command here
+>>> kubejs errors startup
+[16:54:47] [Server thread/INFO] [minecraft/MinecraftServer]: A player is required to run this command here
+[16:54:51] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[16:54:51] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:54:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:54:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:54:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:54:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:54:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/eifelcraft:schattenwelt
+[16:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[16:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (schattenwelt): All chunks are saved
+[16:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+=== ENDE 0

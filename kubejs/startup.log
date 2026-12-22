@@ -1,0 +1,9 @@
+[16:53:40] [INIT] KubeJS 2101.7.2-build.377; MC 2101 NeoForge
+[16:53:40] [INIT] Loaded plugins:
+[16:53:40] [INIT] - dev.latvian.mods.kubejs.plugin.builtin.BuiltinKubeJSPlugin
+[16:53:40] [INIT] - dev.latvian.mods.kubejs.integration.architectury.ArchitecturyIntegration
+[16:53:41] [INFO] Loaded script startup_scripts:schattensplitter_items.js in 0.128 s
+[16:53:41] [INFO] Loaded script startup_scripts:schattenwelt_bloecke.js in 0.017 s
+[16:53:41] [INFO] Loaded 2/2 KubeJS startup scripts in 0.584 s with 0 errors and 0 warnings
+[16:53:41] [INFO] Validated 0 files in kubejs/data/ in 1ms
+[16:53:43] [INFO] [Schattenwelt] Portalbloecke registriert
