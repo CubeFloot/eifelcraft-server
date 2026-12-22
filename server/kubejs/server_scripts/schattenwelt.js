@@ -2627,6 +2627,83 @@ function swBefLabyrinth(ctx, ring) {
   return 1
 }
 
+function swFest(lvl, m, x, y, z) {
+  let k = x + ',' + y + ',' + z
+  let v = m[k]
+  if (v === undefined) {
+    v = lvl.getBlock(x, y, z).blockState.blocksMotion() ? 1 : 0
+    m[k] = v
+  }
+  return v === 1
+}
+
+function swWegPruefen(inst) {
+  // Laeuft im wirklich gebauten Dungeon alle begehbaren Stellen ab (Stufe hoch 1, runter 3).
+  // Rueckgabe: { tor: Schritte bis zum Bosstor oder -1, stellen: Zahl, raeume: Zahl }
+  let lvl = swServer.getLevel(SW_DIM)
+  let dd = swDungeonDef(inst)
+  let a = swAbs(inst.o, dd.start)
+  let q = [[Math.floor(a.x), Math.floor(a.y), Math.floor(a.z), 0]]
+  let i = 0
+  let c = null
+  let d = 0
+  let h = 0
+  let nx = 0
+  let nz = 0
+  let ny = 0
+  let m = {}
+  let da = {}
+  let tor = {}
+  let zellen = swRectZellen(dd.tor, inst.o)
+  let out = { tor: -1, stellen: 0, raeume: 0 }
+  let raum = {}
+  for (i = 0; i < zellen.length; i++) tor[zellen[i][0] + ',' + zellen[i][1] + ',' + zellen[i][2]] = true
+  da[q[0][0] + ',' + q[0][1] + ',' + q[0][2]] = true
+  i = 0
+  while (i < q.length && i < 20000) {
+    c = q[i]
+    i++
+    if (tor[c[0] + ',' + c[1] + ',' + c[2]] && out.tor < 0) out.tor = c[3]
+    raum[Math.floor((c[0] - inst.o.x) / 16) + ',' + Math.floor((c[1] - inst.o.y) / 16) + ',' + Math.floor((c[2] - inst.o.z) / 16)] = true
+    for (d = 0; d < 4; d++) {
+      nx = c[0] + SL_DIR[d][0]
+      nz = c[2] + SL_DIR[d][1]
+      for (h = 1; h >= -3; h--) {
+        ny = c[1] + h
+        if (swFest(lvl, m, nx, ny, nz) || swFest(lvl, m, nx, ny + 1, nz) || !swFest(lvl, m, nx, ny - 1, nz)) continue
+        if (h === 1 && swFest(lvl, m, c[0], c[1] + 2, c[2])) continue
+        if (h < 0 && swFest(lvl, m, nx, c[1] + 1, nz)) continue
+        if (!da[nx + ',' + ny + ',' + nz]) {
+          da[nx + ',' + ny + ',' + nz] = true
+          q.push([nx, ny, nz, c[3] + 1])
+        }
+        break
+      }
+    }
+  }
+  out.stellen = q.length
+  out.raeume = Object.keys(raum).length
+  return out
+}
+
+function swBefPruefen(ctx) {
+  // Test: ist jeder Raum des Labyrinths an test_1 zu Fuss erreichbar?
+  let inst = swS.portale.test_1.inst === null ? null : swS.instanzen[String(swS.portale.test_1.inst)]
+  let w = null
+  let soll = 0
+  if (!inst || !inst.lab || inst.phase === 'laden') {
+    swAntwort(ctx, 'An test_1 steht kein fertiges Labyrinth.', 'red')
+    return 0
+  }
+  try { w = swWegPruefen(inst) } catch (e) {
+    swErr('pruefen', e)
+    return 0
+  }
+  soll = swDungeonDef(inst).lab.teile.length + 1
+  swAntwort(ctx, 'Pruefung ' + swDungeonDef(inst).name + ': Bosstor ' + (w.tor < 0 ? 'NICHT ERREICHBAR' : 'nach ' + w.tor + ' Schritten') + ', Raeume ' + w.raeume + ' von ' + soll + (w.raeume < soll ? ' FEHLT' : ' ok') + ', ' + w.stellen + ' Stellen', w.tor < 0 ? 'red' : 'green')
+  return 1
+}
+
 function swBefReset(ctx, pid) {
   let k = null
   let ids = []
@@ -2770,6 +2847,7 @@ ServerEvents.commandRegistry(event => {
   root = root.then(C.literal('vorhof').executes(swExec(swBefVorhof, 'vorhof')))
   if (SW_TESTBEFEHLE) {
     root = root.then(oef).then(res).then(laby)
+    root = root.then(C.literal('pruefen').executes(swExec(swBefPruefen, 'pruefen')))
     root = root.then(C.literal('schluessel').executes(swExec(swBefSchluessel, 'schluessel')))
     root = root.then(C.literal('boss').executes(swExec(swBefBoss, 'boss')))
     root = root.then(C.literal('grab').executes(swExec(swBefGrab, 'grab')))

@@ -22,12 +22,12 @@ const SL_MODULE = {
 }
 const SL_RINGE = {
   '1': {"ordner": "jungle", "titel": "Tempel der Wurzeln", "nah": ["zombie", "spider", "zombie"], "fern": ["skeleton", "bogged"], "stark": "vindicator"},
-  '2': {"ordner": "wueste", "titel": "Grab der Duenen", "nah": ["husk", "husk", "silverfish"], "fern": ["skeleton", "pillager"], "stark": "vindicator"},
+  '2': {"ordner": "wueste", "titel": "Grab der D\u00fcnen", "nah": ["husk", "husk", "silverfish"], "fern": ["skeleton", "pillager"], "stark": "vindicator"},
   '3': {"ordner": "wasser", "titel": "Versunkene Hallen", "nah": ["drowned", "drowned", "zombie"], "fern": ["skeleton", "pillager"], "stark": "vindicator"},
   '4': {"ordner": "eis", "titel": "Frostkerker", "nah": ["zombie", "spider", "vindicator"], "fern": ["stray", "stray"], "stark": "vindicator"},
   '5': {"ordner": "nether1", "titel": "Karmesinfestung", "nah": ["magma_cube", "zombified_piglin", "piglin_brute"], "fern": ["blaze", "skeleton"], "stark": "piglin_brute"},
   '6': {"ordner": "nether2", "titel": "Halle der Seelen", "nah": ["wither_skeleton", "magma_cube"], "fern": ["blaze", "skeleton"], "stark": "wither_skeleton"},
-  '7': {"ordner": "fantasy", "titel": "Traumgewoelbe", "nah": ["vindicator", "spider", "slime"], "fern": ["witch", "pillager"], "stark": "evoker"},
+  '7': {"ordner": "fantasy", "titel": "Traumgew\u00f6lbe", "nah": ["vindicator", "spider", "slime"], "fern": ["witch", "pillager"], "stark": "evoker"},
   '8': {"ordner": "dino", "titel": "Knochenschlucht", "nah": ["cave_spider", "husk", "vindicator"], "fern": ["bogged", "witch"], "stark": "ravager"},
   '9': {"ordner": "tiefe", "titel": "Echokammern", "nah": ["cave_spider", "silverfish", "zombie"], "fern": ["stray", "witch"], "stark": "evoker"},
   '10': {"ordner": "oedland", "titel": "Bunker der Asche", "nah": ["husk", "wither_skeleton", "vindicator"], "fern": ["pillager", "witch"], "stark": "ravager"},
