@@ -1,0 +1,14 @@
+# Vorschlag: laedt alles zusammen?
+schattenwelt aufbauen
+#warte 6
+schattenwelt labyrinth 1
+#warte 12
+schattenwelt pruefen
+locate biome biomesoplenty:mystic_grove
+locate biome regions_unexplored:redwoods
+puffish_skills category list
+schattenwelt reset alle
+#warte 10
+tick query
+kubejs errors server
+kubejs errors startup
