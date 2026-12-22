@@ -11,6 +11,7 @@
 //  aus dem Ring-Pool, fester Mini-Boss je Portal, Portalfenster, Sperre,
 //  Cooldown je Portal und je Spieler, Resets, Graeber, Friedhof im Vorhof,
 //  Altaere (Ominous Vaults als Schloss) mit Boss-Schluesseln,
+//  zufaellig gebaute Labyrinth-Dungeons (schattenlabyrinth.js, seit 0.3a),
 //  Abenteuermodus und Sperren in der Schattenwelt.
 //
 //  Regeln fuer dieses Skript (Rhino, siehe Blutmond-/Flugpferde-Protokoll):
@@ -20,7 +21,7 @@
 //  - Alle Namen beginnen mit SW_ oder sw (gemeinsamer Namensraum)
 // =====================================================================
 
-const SW_VERSION = '0.2'
+const SW_VERSION = '0.3a'
 
 // =====================================================================
 //  STELLWERTE  (nach Aenderung: /reload)
@@ -43,7 +44,8 @@ const SW_ARENA_LEER_S = 10       // so lange niemand lebend im Bossraum -> Boss 
 const SW_BOSS_COUNTDOWN_S = 3    // Sekunden zwischen Betreten des Bossraums und Erscheinen des Bosses
 
 // ---- Gegenstaende (Platzhalter) --------------------------------------
-const SW_ZUGANG_ITEM = 'minecraft:trial_key'        // Rechtsklick am Ringportal, 1x pro Oeffnung
+const SW_ZUGANG_JE_RING = 'kubejs:dungeonschluessel_r'  // + Ringnummer: oeffnet jedes Dungeon-Portal dieses Rings
+const SW_ZUGANG_ITEM = 'minecraft:trial_key'        // Test-Schluessel fuer alle Ringe (nur mit SW_TESTBEFEHLE)
 const SW_ZUGANG_NAME = 'Dungeonschluessel'
 const SW_SCHLUESSEL_ITEM = 'minecraft:ominous_trial_key'  // Boss-Schluessel (ab dem 2. Sieg ueber einen Mini-Boss)
 const SW_SCHLUESSEL_JE_SIEG = 1  // so viele Boss-Schluessel je Sieg, je an einen zufaelligen Teilnehmer
@@ -51,6 +53,7 @@ const SW_GESPERRTE_ITEMS = [                         // in der Schattenwelt nich
   'minecraft:ender_pearl',
   'minecraft:chorus_fruit'
 ]
+const SW_RUECKZUG = false         // false: raus aus einem Dungeon nur durch Sieg oder Tod (vor dem Start noch einmal entscheiden)
 const SW_ELYTRA_SPERREN = true    // Gleiten wird in der Schattenwelt sofort beendet
 const SW_ABENTEUER = true         // Abenteuermodus in der ganzen Schattenwelt
 
@@ -91,8 +94,9 @@ const SW_PLATZ_START = { x: 1024, y: 64, z: 1024 }
 const SW_PLATZ_ABSTAND = 512
 const SW_PLATZ_REIHE = 4
 const SW_PLATZ_MAX = 16          // hoechstens so viele Instanzen gleichzeitig
-const SW_PLATZ_BOX = { min: { x: -8, y: -4, z: -8 }, max: { x: 40, y: 24, z: 100 } }  // Dungeon + Arena muessen hineinpassen
-const SW_ARENA_VERSATZ = { x: -5, y: 0, z: 60 }                   // Lage der Arena im Platz
+const SW_PLATZ_BOX = { min: { x: -8, y: -4, z: -8 }, max: { x: 88, y: 40, z: 148 } }  // Dungeon + Arena muessen hineinpassen
+const SW_ARENA_VERSATZ = { x: 16, y: 0, z: 96 }                   // Lage der Arena im Platz
+const SW_TEILE_JE_TICK = 1       // so viele Bausteine je Tick setzen bzw. raeumen (kleiner = weniger Ruckeln)
 
 // ---- Ringportale ------------------------------------------------------
 //  pool: Dungeon-Pool  |  boss: fester Mini-Boss dieses Portals
@@ -104,8 +108,9 @@ const SW_PORTALE = {
 }
 
 // ---- Dungeon-Pools je Ring (ein Dungeon laeuft nie doppelt gleichzeitig) ---
+//  'labyrinth' = jedes Mal neu gewuerfelt, passend zum Ring des Portals
 const SW_POOLS = {
-  ring1: ['gewoelbe', 'ruine']
+  ring1: ['labyrinth']
 }
 
 // ---- Dungeons ----------------------------------------------------------
@@ -155,6 +160,7 @@ const SW_MOB_NBT = 'PersistenceRequired:1b'   // fuer alle Dungeon-Mobs (Tags se
 // ---- Arenen (relativ zum Ursprung der Arena = Platz + SW_ARENA_VERSATZ) ---
 //  eingang: Ankunft  |  boss: Erscheinungsort  |  ausgang: weisses Portal zurueck (fuellt sich erst nach dem Sieg)
 //  bereich: Bossraum (wer hier steht, zaehlt als im Bossraum)
+//  arena: 'ring' bei einem Mini-Boss nimmt die Arena in der Optik des Rings (schattenlabyrinth.js)
 const SW_ARENEN = {
   arena_test: {
     teile: [{ vorlage: 'eifelcraft:schattenwelt/arena_test', x: 0, y: 0, z: 0 }],
@@ -174,7 +180,7 @@ const SW_ARENEN = {
 //         auch wenn er dabei gestorben ist; Tote nach dem Respawn, Abwesende beim Login)
 const SW_MINIBOSSE = {
   schattenvogt: {
-    name: 'Schattenvogt', ring: 1, arena: 'arena_test',
+    name: 'Schattenvogt', ring: 1, arena: 'ring',
     entity: 'minecraft:vindicator',
     leben: 120, lebenJeSpieler: 0.6,
     schaden: 9, schadenJeSpieler: 0.15,
@@ -184,7 +190,7 @@ const SW_MINIBOSSE = {
     beute: 'eifelcraft:schattenwelt/miniboss_test'
   },
   moderfuerst: {
-    name: 'Moderfuerst', ring: 1, arena: 'arena_test',
+    name: 'Moderfuerst', ring: 1, arena: 'ring',
     entity: 'minecraft:husk',
     leben: 100, lebenJeSpieler: 0.6,
     schaden: 7, schadenJeSpieler: 0.15,
@@ -201,8 +207,8 @@ const SW_BOSS_FARBE = 'purple'
 //    versiegelt: Mini-Boss noch nie besiegt (dunkel)
 //    frei:       erster Sieg geschafft, serverweit (leuchtet, zeigt den passenden Schluessel)
 //    geladen:    Boss-Schluessel steckt (Schluessel schwebt ueber dem Vault)
-//  Erster Ringboss-Kampf: alle Altaere des Rings frei.
-//  Jeder weitere: alle Altaere des Rings geladen (die Schluessel werden dabei verbraucht).
+//  Beim ersten Sieg ueber einen Mini-Boss steckt sein Schluessel von selbst.
+//  Ringboss-Kampf: alle Altaere des Rings geladen, die Schluessel werden dabei verbraucht.
 //  Setzen per "/schattenwelt setaltar <boss>" (Block unter den Fuessen, Front in Blickrichtung).
 const SW_VAULT_FREI_RADIUS = 4    // so nah muss man stehen, damit ein freier Vault aufleuchtet
 
@@ -575,7 +581,7 @@ function swMinY(dim) {
 
 function swStandard() {
   return {
-    v: 2, uhr: 0,
+    v: 3, uhr: 0,
     friedhof: SW_FRIEDHOF_START, vorhof: false, tresor: false,
     spawn: { pos: null, ziel: null, zellen: null, achse: null },
     portale: {}, instanzen: {}, plaetze: {}, naechsteInstanz: 1,
@@ -613,6 +619,19 @@ function swLaden() {
     d.v = 2
   }
   swS = d
+  if (d.v < 3) {
+    // 0.2 -> 0.3: Platzgroesse und Dungeons haben sich geaendert, laufende Instanzen verfallen
+    for (k in d.instanzen) d.plaetze[String(d.instanzen[k].platz)] = 'raeumt'
+    d.instanzen = {}
+    for (k in d.portale) d.portale[k].inst = null
+    for (k in d.ersteSiege) {
+      if (!d.ringbossSiege[String(SW_MINIBOSSE[k] ? SW_MINIBOSSE[k].ring : 0)]) d.geladen[k] = d.uhr
+    }
+    d.v = 3
+  }
+  for (k in d.plaetze) {
+    if (d.plaetze[k] === 'raeumt') swPlatzRaeumen(Number(k))
+  }
   swDirty = true
 }
 
@@ -646,9 +665,30 @@ function swBossDef(inst) {
   return SW_MINIBOSSE[SW_PORTALE[inst.portal] ? SW_PORTALE[inst.portal].boss : ''] || null
 }
 
+function swRingVon(inst) {
+  if (inst.lab) return Number(String(inst.lab).split('|')[0])
+  return SW_PORTALE[inst.portal] ? SW_PORTALE[inst.portal].ring : 1
+}
+
+let swDefCache = {}   // gepacktes Labyrinth -> Beschreibung
+
+function swDungeonDef(inst) {
+  if (!inst.lab) return SW_DUNGEONS[inst.dungeon]
+  if (!swDefCache[inst.lab]) swDefCache[inst.lab] = slDefinition(inst.lab)
+  return swDefCache[inst.lab]
+}
+
+let swArenaCache = {}
+
 function swArenaDef(inst) {
   let mb = swBossDef(inst)
+  let ring = 0
   if (!mb) return null
+  if (mb.arena === 'ring') {
+    ring = swRingVon(inst)
+    if (!swArenaCache[ring]) swArenaCache[ring] = slArena(ring)
+    return swArenaCache[ring]
+  }
   return SW_ARENEN[mb.arena] || null
 }
 
@@ -681,7 +721,7 @@ function swImVorhof(info) {
 function swDungeonBelegt(d) {
   let k = null
   for (k in swS.instanzen) {
-    if (swS.instanzen[k].dungeon === d) return true
+    if (d !== 'labyrinth' && swS.instanzen[k].dungeon === d) return true
   }
   return false
 }
@@ -899,7 +939,7 @@ function swSpielerCdSetzen(uuid, pid) {
   swDirty = true
 }
 
-function swOeffnen(pid, wer) {
+function swOeffnen(pid, wer, themaRing) {
   let p = swS.portale[pid]
   let def = SW_PORTALE[pid]
   let pool = null
@@ -909,21 +949,27 @@ function swOeffnen(pid, wer) {
   let platz = -1
   let inst = null
   let id = 0
+  let lab = null
   if (!p || !def) return 'unbekannt'
   if (swPortalStatus(pid) !== 'frei') return swPortalStatus(pid)
   if (!swBossDef({ portal: pid }) || !swArenaDef({ portal: pid })) return 'konfig'
   pool = SW_POOLS[def.pool] || []
   for (i = 0; i < pool.length; i++) {
-    if (SW_DUNGEONS[pool[i]] && !swDungeonBelegt(pool[i])) frei.push(pool[i])
+    if ((pool[i] === 'labyrinth' || SW_DUNGEONS[pool[i]]) && !swDungeonBelegt(pool[i])) frei.push(pool[i])
   }
   if (frei.length === 0) return 'voll'
   platz = swFreierPlatz()
   if (platz < 0) return 'platz'
   d = frei[Math.floor(Math.random() * frei.length)]
+  if (d === 'labyrinth') {
+    lab = slErzeugen(themaRing || def.ring)
+    if (!lab) return 'labyrinth'
+    lab = slPacken(lab)
+  }
   id = swS.naechsteInstanz
   swS.naechsteInstanz = id + 1
   inst = {
-    id: id, portal: pid, dungeon: d, platz: platz, o: swPlatzOrigin(platz),
+    id: id, portal: pid, dungeon: d, lab: lab, platz: platz, o: swPlatzOrigin(platz),
     phase: 'laden', seit: swS.uhr, versuche: 0,
     fensterEnde: swS.uhr + SW_PORTAL_OFFEN_MIN * 60, fensterGemeldet: false,
     betreten: false, tod: false,
@@ -939,22 +985,60 @@ function swOeffnen(pid, wer) {
   return 'ok'
 }
 
-function swPlatzLeeren(inst) {
-  let lo = swAbs(inst.o, SW_PLATZ_BOX.min)
-  let hi = swAbs(inst.o, SW_PLATZ_BOX.max)
-  let dx = hi.x - lo.x
-  let dy = hi.y - lo.y
-  let dz = hi.z - lo.z
-  let schicht = Math.max(1, Math.floor(32768 / (dx * dy)))
-  let z = 0
-  let z2 = 0
-  let sel = '@e[type=!minecraft:player,x=' + lo.x + ',y=' + lo.y + ',z=' + lo.z + ',dx=' + dx + ',dy=' + dy + ',dz=' + dz + ']'
-  swCmd(swIn(SW_DIM, 'kill ' + sel))
-  swCmd(swIn(SW_DIM, 'kill ' + sel))
-  for (z = lo.z; z < hi.z; z += schicht) {
-    z2 = Math.min(hi.z - 1, z + schicht - 1)
-    swCmd(swIn(SW_DIM, 'fill ' + lo.x + ' ' + lo.y + ' ' + z + ' ' + (hi.x - 1) + ' ' + (hi.y - 1) + ' ' + z2 + ' minecraft:air'))
+// Bauarbeiten laufen ueber mehrere Ticks, ein Baustein je Schritt
+let swBau = []        // [{ id, liste: [fn], fertig: fn }]
+
+function swBauTick() {
+  let n = 0
+  let j = null
+  while (swBau.length > 0 && n < SW_TEILE_JE_TICK) {
+    j = swBau[0]
+    if (j.liste.length > 0) {
+      j.liste.shift()()
+      n++
+    } else {
+      swBau.shift()
+      if (j.fertig) j.fertig()
+    }
   }
+}
+
+function swBauLaeuft(id) {
+  let i = 0
+  for (i = 0; i < swBau.length; i++) {
+    if (swBau[i].id === id) return true
+  }
+  return false
+}
+
+function swRaeumListe(o) {
+  // Platz in Scheiben leeren (hoechstens 32768 Bloecke je Befehl)
+  let lo = swAbs(o, SW_PLATZ_BOX.min)
+  let hi = swAbs(o, SW_PLATZ_BOX.max)
+  let sel = '@e[type=!minecraft:player,x=' + lo.x + ',y=' + lo.y + ',z=' + lo.z + ',dx=' + (hi.x - lo.x) + ',dy=' + (hi.y - lo.y) + ',dz=' + (hi.z - lo.z) + ']'
+  let out = []
+  let z = 0
+  let tun = function (c) { return function () { swCmd(swIn(SW_DIM, c)) } }
+  out.push(tun('kill ' + sel))
+  for (z = lo.z; z < hi.z; z += 4) {
+    out.push(tun('fill ' + lo.x + ' ' + lo.y + ' ' + z + ' ' + (hi.x - 1) + ' ' + (hi.y - 1) + ' ' + Math.min(hi.z - 1, z + 3) + ' minecraft:air'))
+  }
+  out.push(tun('kill ' + sel))
+  return out
+}
+
+function swPlatzRaeumen(platz) {
+  // Leert einen Platz im Hintergrund und gibt ihn danach frei
+  let o = swPlatzOrigin(platz)
+  swS.plaetze[String(platz)] = 'raeumt'
+  swDirty = true
+  swForceload(swAbs(o, SW_PLATZ_BOX.min), swAbs(o, SW_PLATZ_BOX.max), true)
+  swBau.push({ id: 'platz' + platz, liste: swRaeumListe(o), fertig: function () {
+    swForceload(swAbs(o, SW_PLATZ_BOX.min), swAbs(o, SW_PLATZ_BOX.max), false)
+    delete swS.plaetze[String(platz)]
+    swDirty = true
+    swLog('Platz ' + platz + ' ist geraeumt')
+  } })
 }
 
 function swVorlagenSetzen(o, teile) {
@@ -966,6 +1050,19 @@ function swVorlagenSetzen(o, teile) {
   }
 }
 
+function swBauListe(inst) {
+  let dd = swDungeonDef(inst)
+  let ad = swArenaDef(inst)
+  let out = []
+  let i = 0
+  let tun = function (c) { return function () { swCmd(swIn(SW_DIM, c)) } }
+  if (inst.lab) {
+    for (i = 0; i < dd.lab.teile.length; i++) out.push(tun(slBefehl(dd.lab.teile[i], dd.ordner, inst.o)))
+  } else out.push(function () { swVorlagenSetzen(inst.o, dd.teile) })
+  out.push(function () { swVorlagenSetzen(swArenaOrigin(inst), ad.teile) })
+  return out
+}
+
 function swBodenDa(dim, punkt) {
   // true = fester Block unter dem Punkt (oder Pruefung nicht moeglich)
   let id = swBlockId(dim, punkt.x, punkt.y - 1, punkt.z)
@@ -974,43 +1071,63 @@ function swBodenDa(dim, punkt) {
 }
 
 function swAufbauSchritt(inst) {
-  let dd = SW_DUNGEONS[inst.dungeon]
-  let ad = swArenaDef(inst)
-  let ok = false
-  if (inst.phase !== 'laden') return
+  if (inst.phase !== 'laden' || swBauLaeuft('inst' + inst.id)) return
   if (swS.uhr - inst.seit < SW_AUFBAU_WARTEN_S + inst.versuche * 2) return
   inst.versuche++
   swDirty = true
-  swPlatzLeeren(inst)
-  swVorlagenSetzen(inst.o, dd.teile)
-  swVorlagenSetzen(swArenaOrigin(inst), ad.teile)
+  swBau.push({ id: 'inst' + inst.id, liste: swBauListe(inst), fertig: function () { swAufbauFertig(inst) } })
+}
+
+function swAufbauFertig(inst) {
+  let dd = swDungeonDef(inst)
+  let ad = swArenaDef(inst)
+  let ok = false
+  if (swS.instanzen[String(inst.id)] !== inst) return
   ok = swBodenDa(SW_DIM, swAbs(inst.o, dd.start)) && swBodenDa(SW_DIM, swAbs(swArenaOrigin(inst), ad.eingang))
+  swDirty = true
   if (ok) {
     inst.phase = 'bereit'
+    swPortalFuellen(SW_DIM, swRectZellen(dd.tor, inst.o), dd.tor.achse, SW_BLOCK_SCHWARZ, true)
     swMobsSetzen(inst)
     swUmPortal(inst.portal, 'Das Portal ist offen: ' + dd.name + '. Noch ' + swMin(inst.fensterEnde - swS.uhr) + ' Min.', 'light_purple')
-    swLog('Instanz ' + inst.id + ' aufgebaut (Versuch ' + inst.versuche + ')')
+    swLog('Instanz ' + inst.id + ' aufgebaut (Versuch ' + inst.versuche + ')' + (inst.lab ? ', ' + dd.lab.teile.length + ' Bausteine, ' + dd.mobs.length + ' Gegnerplaetze' : ''))
     return
   }
   if (inst.versuche >= SW_AUFBAU_VERSUCHE) {
     swLog('Instanz ' + inst.id + ': Aufbau gescheitert, Schluessel zurueck an ' + inst.oeffner)
-    if (inst.oeffner && inst.oeffner !== 'Befehl') swCmd('give ' + inst.oeffner + ' ' + SW_ZUGANG_ITEM + ' 1')
+    if (inst.oeffner && inst.oeffner !== 'Befehl') swCmd('give ' + inst.oeffner + ' ' + (inst.schluessel || SW_ZUGANG_ITEM) + ' 1')
     swUmPortal(inst.portal, 'Das Portal flackert und erlischt. Der Schluessel ist zurueck.', 'red')
     swInstanzEntfernen(inst, 'fehler')
   }
 }
 
 function swMobsSetzen(inst) {
-  let dd = SW_DUNGEONS[inst.dungeon]
+  let dd = swDungeonDef(inst)
   let i = 0
   let m = null
   let pos = null
+  let e = ''
   for (i = 0; i < dd.mobs.length; i++) {
     m = dd.mobs[i]
+    if (inst.lab && m.art !== 'stark' && Math.random() > SL_MOB_CHANCE) continue
+    e = inst.lab ? slGegner(dd.ring, m.art) : m.e
     pos = swAbs(inst.o, m)
-    swCmd(swIn(SW_DIM, 'summon ' + m.e + ' ' + swPos(pos) + ' {' + SW_MOB_NBT +
-      ',Tags:["sw_mob","sw_i' + inst.id + '"]' + (m.nbt ? ',' + m.nbt : '') + '}'))
+    swCmd(swIn(SW_DIM, 'summon ' + e + ' ' + swPos(pos) + ' {' + SW_MOB_NBT +
+      ',Tags:["sw_mob","sw_i' + inst.id + '"]' + swMobAusruestung(e) + (m.nbt ? ',' + m.nbt : '') + '}'))
   }
+}
+
+const SW_WAFFEN = {   // per Befehl gerufene Wesen kommen sonst mit leeren Haenden
+  'minecraft:skeleton': 'bow', 'minecraft:stray': 'bow', 'minecraft:bogged': 'bow', 'minecraft:pillager': 'crossbow',
+  'minecraft:wither_skeleton': 'stone_sword', 'minecraft:vindicator': 'iron_axe', 'minecraft:piglin_brute': 'golden_axe', 'minecraft:zombified_piglin': 'golden_sword'
+}
+
+function swMobAusruestung(e) {
+  let n = ''
+  if (SW_WAFFEN[e]) n += ',HandItems:[{id:"minecraft:' + SW_WAFFEN[e] + '",count:1},{}],HandDropChances:[0.0f,0.0f]'
+  if (e === 'minecraft:piglin_brute') n += ',IsImmuneToZombification:1b'
+  if (e === 'minecraft:magma_cube' || e === 'minecraft:slime') n += ',Size:1'
+  return n
 }
 
 function swUmPortal(pid, t, farbe) {
@@ -1046,10 +1163,8 @@ function swInstanzEntfernen(inst, grund) {
   swCmd('bossbar remove eifelcraft:sw_b' + inst.id)
   swCmd('tag @a remove sw_ba' + inst.id)
   swCmd('tag @e[tag=sw_boss_' + inst.id + '] remove sw_boss')
-  swPlatzLeeren(inst)
-  swForceload(swAbs(inst.o, SW_PLATZ_BOX.min), swAbs(inst.o, SW_PLATZ_BOX.max), false)
   delete swS.instanzen[String(inst.id)]
-  delete swS.plaetze[String(inst.platz)]
+  swPlatzRaeumen(inst.platz)
   if (p && p.inst === inst.id) {
     p.inst = null
     if (grund === 'clear' || grund === 'fail') p.cdEnde = swS.uhr + SW_COOLDOWN_MIN * 60
@@ -1073,7 +1188,7 @@ function swInstanzSekunde(inst, infos) {
   let drin = []
   let arena = []
   let i = 0
-  let dd = SW_DUNGEONS[inst.dungeon]
+  let dd = swDungeonDef(inst)
   if (!dd || !swArenaDef(inst)) {
     swInstanzEntfernen(inst, 'konfig')
     return
@@ -1294,8 +1409,9 @@ function swBossBesiegt(inst, bx, by, bz) {
   // Schloss im Altar bzw. Boss-Schluessel
   if (!swS.ersteSiege[def.boss]) {
     swS.ersteSiege[def.boss] = swS.uhr
+    swS.geladen[def.boss] = swS.uhr
     swAltarSetzen(def.boss)
-    swAlle('Das Schloss des ' + mb.name + ' im Altar von Ring ' + mb.ring + ' ist erwacht.', 'light_purple')
+    swAlle('Das Schloss des ' + mb.name + ' im Altar von Ring ' + mb.ring + ' ist erwacht, sein Schluessel steckt.', 'light_purple')
     swCmd('execute as @a at @s run playsound ' + SW_TON_ALTAR + ' master @s ~ ~ ~ 1 0.7')
     swLog('Erster Sieg ueber ' + mb.name + ' (Instanz ' + inst.id + ')')
     swRingPruefen(mb.ring)
@@ -1464,7 +1580,7 @@ function swRingStatus(ring) {
     if (swS.ersteSiege[b[i]]) r.frei++
     if (swS.geladen[b[i]]) r.geladen++
   }
-  if (r.gesamt > 0) r.bereit = r.erstsieg ? r.geladen === r.gesamt : r.frei === r.gesamt
+  if (r.gesamt > 0) r.bereit = r.geladen === r.gesamt
   return r
 }
 
@@ -1493,16 +1609,14 @@ function swRingbossBereit(ring) {
 }
 
 function swRingbossOeffnen(ring) {
-  // Verbraucht beim Wiederholungskampf die Schluessel. Rueckgabe false = nicht bereit.
+  // Verbraucht die Schluessel, auch beim ersten Kampf. Rueckgabe false = nicht bereit.
   let st = swRingStatus(ring)
   let b = swRingBosse(ring)
   let i = 0
   if (!st.bereit) return false
-  if (st.erstsieg) {
-    for (i = 0; i < b.length; i++) {
-      delete swS.geladen[b[i]]
-      swAltarAnzeige(b[i])
-    }
+  for (i = 0; i < b.length; i++) {
+    delete swS.geladen[b[i]]
+    swAltarAnzeige(b[i])
   }
   delete swS.ringGemeldet[String(ring)]
   swDirty = true
@@ -1593,6 +1707,7 @@ function swGrabAnlegen(p, todDim, inst) {
   let dim = SW_DIM
   let n1 = 0
   let n2 = 0
+  let licht = null
   if (!swS.tresor) {
     swLog('Kein Grab fuer ' + name + ': Tresor noch nicht aufgebaut (/schattenwelt aufbauen)')
     return null
@@ -1610,7 +1725,10 @@ function swGrabAnlegen(p, todDim, inst) {
     if (fi < 0) return null
     ort = swFriedhofPos(fi)
   } else {
-    ort = swGrabOrt(p, todDim, px, py, pz)
+    licht = (typeof dkGrabOrt === 'function') ? dkGrabOrt(uuid, todDim, px, pz) : null
+    if (licht === 'friedhof') ort = null
+    else if (licht) ort = swGrabOrt(p, todDim, licht.x, licht.y, licht.z)
+    else ort = swGrabOrt(p, todDim, px, py, pz)
     dim = todDim
     if (!ort) {
       // Kein Platz am Todesort: Grab auf den Friedhof
@@ -1649,7 +1767,7 @@ function swGrabAnlegen(p, todDim, inst) {
   g = {
     id: swS.naechstesGrab, owner: uuid, name: name, dim: dim, x: ort.x, y: ort.y, z: ort.z,
     tresor: t, fi: fi, xpL: xp.l, xpP: xp.p, inst: inst ? inst.id : null,
-    stapel: vor, uhr: swS.uhr, wo: inst ? SW_DUNGEONS[inst.dungeon].name : ''
+    stapel: vor, uhr: swS.uhr, wo: inst ? swDungeonDef(inst).name : ''
   }
   swS.naechstesGrab = g.id + 1
   swS.graeber[String(g.id)] = g
@@ -1861,7 +1979,7 @@ function swLogin(p) {
 
 function swEintreten(info, pid) {
   let inst = swS.instanzen[String(swS.portale[pid].inst)]
-  let dd = SW_DUNGEONS[inst.dungeon]
+  let dd = swDungeonDef(inst)
   let reitet = false
   try { reitet = info.p.isPassenger() } catch (e) { reitet = false }
   if (reitet === true || String(reitet) === 'true') {
@@ -1870,7 +1988,7 @@ function swEintreten(info, pid) {
     swCmd('execute at ' + info.name + ' run playsound ' + SW_PFERD_TON + ' master @a[distance=..16] ~ ~ ~ 1 0.8')
   }
   swTp(info.name, SW_DIM, swAbs(inst.o, dd.start))
-  swTitel(info.name, dd.name, 'Ring ' + SW_PORTALE[pid].ring, 'dark_purple')
+  swTitel(info.name, dd.name, 'Ring ' + swRingVon(inst), 'dark_purple')
   swTon(info.name, SW_TON_EINTRITT, 1.4)
   swSpaeter(60, function () {
     if (swS.instanzen[String(inst.id)] && swS.uhr <= inst.fensterEnde) {
@@ -1903,10 +2021,10 @@ function swZoneVon(info) {
   if (swImPortal(info, swRectZellen(SW_VORHOF_AUSGANG, null), SW_VORHOF_AUSGANG.achse)) return { key: 'vorhof', typ: 'vorhof', pid: 'spawn' }
   inst = info.inst
   if (!inst || inst.phase !== 'bereit') return null
-  dd = SW_DUNGEONS[inst.dungeon]
+  dd = swDungeonDef(inst)
   ad = swArenaDef(inst)
   ao = swArenaOrigin(inst)
-  if (swImPortal(info, swRectZellen(dd.rueckzug, inst.o), dd.rueckzug.achse)) return { key: 'rueckzug:' + inst.id, typ: 'rueckzug', pid: inst.portal }
+  if (SW_RUECKZUG && dd.rueckzug && swImPortal(info, swRectZellen(dd.rueckzug, inst.o), dd.rueckzug.achse)) return { key: 'rueckzug:' + inst.id, typ: 'rueckzug', pid: inst.portal }
   if (swImPortal(info, swRectZellen(dd.tor, inst.o), dd.tor.achse)) return { key: 'tor:' + inst.id, typ: 'tor', pid: inst.portal }
   if (inst.getoetet && swImPortal(info, swRectZellen(ad.ausgang, ao), ad.ausgang.achse)) return { key: 'ausgang:' + inst.id, typ: 'ausgang', pid: inst.portal }
   return null
@@ -2121,6 +2239,9 @@ ServerEvents.tick(event => {
       try { jetzt[i].fn() } catch (e) { swErr('warteschlange', e) }
     }
   }
+  if (swBau.length > 0) {
+    try { swBauTick() } catch (e4) { swErr('bau', e4) }
+  }
   if (swTicks % 2 === 0) {
     try { swZonen() } catch (e2) { swErr('zonen', e2) }
   }
@@ -2231,12 +2352,21 @@ function swItemKlick(event) {
     swHinweis(info.name, 'Die Schatten verschlucken diesen Gegenstand.', 'gray')
     return true
   }
-  if (id !== SW_ZUGANG_ITEM || info.dim !== SW_PORTAL_DIM) return false
+  if (info.dim !== SW_PORTAL_DIM || (id.indexOf(SW_ZUGANG_JE_RING) !== 0 && !(SW_TESTBEFEHLE && id === SW_ZUGANG_ITEM))) return false
   for (k in swS.portale) {
     pp = swS.portale[k]
     if (!pp.zellen || !SW_PORTALE[k] || !swNahPortal(info, pp.zellen, SW_KLICK_ABSTAND)) continue
     if (swLetzterKlick[info.name] && swTicks - swLetzterKlick[info.name] < 10) return true
     swLetzterKlick[info.name] = swTicks
+    if (id !== SW_ZUGANG_ITEM && id !== SW_ZUGANG_JE_RING + SW_PORTALE[k].ring) {
+      swLeiste(info.name, 'Dieser Schluessel gehoert zu einem anderen Ring.', 'gray')
+      return true
+    }
+    if (swSpielerCd(info.uuid, k) > 0) {
+      // Schluessel bleibt im Inventar
+      swLeiste(info.name, 'Die Schatten dieses Portals lassen dich noch nicht ein. Noch ' + swMin(swSpielerCd(info.uuid, k)) + ' Min.', 'gray')
+      return true
+    }
     st = swPortalStatus(k)
     if (st !== 'frei') {
       if (st === 'cooldown') swLeiste(info.name, 'Die Schatten sammeln sich. Noch ' + swMin(pp.cdEnde - swS.uhr) + ' Min.', 'gray')
@@ -2245,12 +2375,12 @@ function swItemKlick(event) {
     }
     r = swOeffnen(k, info.name)
     if (r === 'ok') {
+      swS.instanzen[String(pp.inst)].schluessel = id
       if (!swKreativ(p)) {
-        try { event.item.shrink(1) } catch (e1) { swCmd('clear ' + info.name + ' ' + SW_ZUGANG_ITEM + ' 1') }
+        try { event.item.shrink(1) } catch (e1) { swCmd('clear ' + info.name + ' ' + id + ' 1') }
       }
       swTon(info.name, SW_TON_PORTAL, 0.7)
       swUmPortal(k, 'Das Portal erwacht. Es bleibt ' + SW_PORTAL_OFFEN_MIN + ' Minuten offen.', 'light_purple')
-      if (swSpielerCd(info.uuid, k) > 0) swTell(info.name, 'Du selbst kannst noch ' + swMin(swSpielerCd(info.uuid, k)) + ' Min. nicht hindurch.', 'gray')
     } else if (r === 'voll') swLeiste(info.name, 'Alle Wege dieses Rings sind belegt. Versuch es spaeter.', 'gray')
     else if (r === 'platz') swLeiste(info.name, 'Die Schattenwelt ist voll. Versuch es spaeter.', 'gray')
     else swLeiste(info.name, 'Das Portal reagiert nicht (' + r + ').', 'red')
@@ -2332,7 +2462,7 @@ function swBefStatus(ctx) {
     if (uuid && swSpielerCd(uuid, k) > 0) z += ', dein Cooldown ' + swMin(swSpielerCd(uuid, k)) + ' Min.'
     inst = (p.inst !== null && p.inst !== undefined) ? swS.instanzen[String(p.inst)] : null
     if (inst) {
-      z += ' | Instanz ' + inst.id + ' ' + inst.dungeon + ' Platz ' + inst.platz + ' Boss ' + inst.boss +
+      z += ' | Instanz ' + inst.id + ' ' + swDungeonDef(inst).name + ' Platz ' + inst.platz + ' Boss ' + inst.boss +
         (swS.uhr <= inst.fensterEnde ? ', Fenster ' + swMin(inst.fensterEnde - swS.uhr) + ' Min.' : '') +
         (inst.leerSeit >= 0 ? ', leer seit ' + (swS.uhr - inst.leerSeit) + ' s' : '')
     }
@@ -2470,6 +2600,33 @@ function swBefOeffnen(ctx, pid) {
   return r === 'ok' ? 1 : 0
 }
 
+function swBefLabyrinth(ctx, ring) {
+  // Test: baut ein Labyrinth in der Optik eines Rings (ueber test_1) und bringt dich hinein
+  let p = swQuelle(ctx)
+  let r = ''
+  let id = 0
+  let name = p ? swName(p) : ''
+  let warten = null
+  if (swS.portale.test_1.inst !== null && swS.instanzen[String(swS.portale.test_1.inst)]) swInstanzEntfernen(swS.instanzen[String(swS.portale.test_1.inst)], 'befehl')
+  swS.portale.test_1.cdEnde = 0
+  r = swOeffnen('test_1', 'Befehl', ring)
+  swAntwort(ctx, 'Labyrinth Ring ' + ring + ': ' + (r === 'ok' ? 'wird gebaut ...' : r), r === 'ok' ? 'light_purple' : 'red')
+  if (r !== 'ok') return 0
+  id = swS.portale.test_1.inst
+  warten = function () {
+    let inst = swS.instanzen[String(id)]
+    if (!inst || !name) return
+    if (inst.phase !== 'bereit') {
+      swSpaeter(10, warten)
+      return
+    }
+    swTp(name, SW_DIM, swAbs(inst.o, swDungeonDef(inst).start))
+    swTitel(name, swDungeonDef(inst).name, 'Ring ' + ring, 'dark_purple')
+  }
+  swSpaeter(20, warten)
+  return 1
+}
+
 function swBefReset(ctx, pid) {
   let k = null
   let ids = []
@@ -2560,7 +2717,7 @@ function swBefRingboss(ctx, arg) {
   let was = teile[1]
   let st = null
   if (was === 'oeffnen') {
-    if (swRingbossOeffnen(ring)) swAntwort(ctx, 'Ring ' + ring + ': Ringboss-Portal wuerde sich jetzt oeffnen' + (swRingStatus(ring).erstsieg ? ', Schluessel verbraucht.' : ' (erster Kampf, keine Schluessel noetig).'), 'green')
+    if (swRingbossOeffnen(ring)) swAntwort(ctx, 'Ring ' + ring + ': Ringboss-Portal wuerde sich jetzt oeffnen' + ', Schluessel verbraucht.', 'green')
     else swAntwort(ctx, 'Ring ' + ring + ': nicht bereit.', 'red')
     return 1
   }
@@ -2587,6 +2744,8 @@ ServerEvents.commandRegistry(event => {
   let rb = C.literal('ringboss')
   let ringe = []
   let i = 0
+  let laby = C.literal('labyrinth')
+  for (i = 1; i <= 11; i++) laby = laby.then(C.literal(String(i)).executes(swExec(swBefLabyrinth, i)))
   for (k in SW_PORTALE) {
     setp = setp.then(C.literal(k).executes(swExec(swBefSetPortal, k)))
     setz = setz.then(C.literal(k).executes(swExec(swBefSetZiel, k)))
@@ -2610,7 +2769,7 @@ ServerEvents.commandRegistry(event => {
     .then(C.literal('aus').executes(swExec(swBefFriedhof, 'aus'))))
   root = root.then(C.literal('vorhof').executes(swExec(swBefVorhof, 'vorhof')))
   if (SW_TESTBEFEHLE) {
-    root = root.then(oef).then(res)
+    root = root.then(oef).then(res).then(laby)
     root = root.then(C.literal('schluessel').executes(swExec(swBefSchluessel, 'schluessel')))
     root = root.then(C.literal('boss').executes(swExec(swBefBoss, 'boss')))
     root = root.then(C.literal('grab').executes(swExec(swBefGrab, 'grab')))

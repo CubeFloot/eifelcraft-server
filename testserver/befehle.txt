@@ -1,13 +1,102 @@
 # Grundzustand
 datapack list
 schattenwelt status
-darkness status
-blutmond status
 schattenwelt aufbauen
 #warte 6
-schattenwelt oeffnen test_1
-#warte 15
+# Labyrinthe aller Ringe bauen
+schattenwelt labyrinth 1
+#warte 14
 schattenwelt status
-execute in eifelcraft:schattenwelt run execute if block 1031 64 1028 minecraft:air run say Dungeon-Boden FEHLT
+tick query
+schattenwelt labyrinth 2
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 3
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 4
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 5
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 6
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 7
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 8
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 9
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 10
+#warte 14
+schattenwelt status
+tick query
+schattenwelt labyrinth 11
+#warte 14
+schattenwelt status
+tick query
+schattenwelt reset alle
+#warte 12
+schattenwelt status
+# Beutetabellen und Gegenstaende
+execute in minecraft:overworld run forceload add 0 0
+loot spawn 0 300 0 loot eifelcraft:ring1/kiste
+loot spawn 0 300 0 loot eifelcraft:ring1/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring1/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring1/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring2/kiste
+loot spawn 0 300 0 loot eifelcraft:ring2/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring2/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring2/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring3/kiste
+loot spawn 0 300 0 loot eifelcraft:ring3/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring3/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring3/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring4/kiste
+loot spawn 0 300 0 loot eifelcraft:ring4/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring4/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring4/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring5/kiste
+loot spawn 0 300 0 loot eifelcraft:ring5/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring5/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring5/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring6/kiste
+loot spawn 0 300 0 loot eifelcraft:ring6/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring6/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring6/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring7/kiste
+loot spawn 0 300 0 loot eifelcraft:ring7/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring7/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring7/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring8/kiste
+loot spawn 0 300 0 loot eifelcraft:ring8/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring8/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring8/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring9/kiste
+loot spawn 0 300 0 loot eifelcraft:ring9/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring9/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring9/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring10/kiste
+loot spawn 0 300 0 loot eifelcraft:ring10/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring10/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring10/trial_fernkampf
+loot spawn 0 300 0 loot eifelcraft:ring11/kiste
+loot spawn 0 300 0 loot eifelcraft:ring11/kiste_selten
+loot spawn 0 300 0 loot eifelcraft:ring11/trial_nahkampf
+loot spawn 0 300 0 loot eifelcraft:ring11/trial_fernkampf
+summon minecraft:item 0 300 0 {Item:{id:"kubejs:dungeonschluessel_r11",count:1}}
 kubejs errors server
 kubejs errors startup

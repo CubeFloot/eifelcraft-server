@@ -16,7 +16,7 @@ const SL_MODULE = {
   kiste: {maske: 1, rolle: "ende", gewicht: 4, marken: [{"a": "nah", "x": 5, "y": 4, "z": 7}, {"a": "nah", "x": 10, "y": 4, "z": 7}]},
   gruft: {maske: 1, rolle: "ende", gewicht: 3, marken: [{"a": "nah", "x": 5, "y": 4, "z": 10}, {"a": "nah", "x": 10, "y": 4, "z": 10}, {"a": "fern", "x": 7, "y": 4, "z": 11}]},
   schatz: {maske: 1, rolle: "schatz", gewicht: 0, marken: [{"a": "stark", "x": 8, "y": 5, "z": 10}]},
-  start: {maske: 1, rolle: "start", gewicht: 0, marken: [{"a": "start", "x": 7.99, "y": 4, "z": 10, "yaw": 180}]},
+  start: {maske: 1, rolle: "start", gewicht: 0, marken: [{"a": "start", "x": 7.5, "y": 4, "z": 10, "yaw": 180}]},
   tor: {maske: 1, rolle: "tor", gewicht: 0, marken: [{"a": "tor", "x": 6, "y": 4, "z": 13}, {"a": "tor", "x": 6, "y": 5, "z": 13}, {"a": "tor", "x": 6, "y": 6, "z": 13}, {"a": "tor", "x": 6, "y": 7, "z": 13}, {"a": "tor", "x": 6, "y": 8, "z": 13}, {"a": "tor", "x": 7, "y": 4, "z": 13}, {"a": "tor", "x": 7, "y": 5, "z": 13}, {"a": "tor", "x": 7, "y": 6, "z": 13}, {"a": "tor", "x": 7, "y": 7, "z": 13}, {"a": "tor", "x": 7, "y": 8, "z": 13}, {"a": "tor", "x": 8, "y": 4, "z": 13}, {"a": "tor", "x": 8, "y": 5, "z": 13}, {"a": "tor", "x": 8, "y": 6, "z": 13}, {"a": "tor", "x": 8, "y": 7, "z": 13}, {"a": "tor", "x": 8, "y": 8, "z": 13}, {"a": "tor", "x": 9, "y": 4, "z": 13}, {"a": "tor", "x": 9, "y": 5, "z": 13}, {"a": "tor", "x": 9, "y": 6, "z": 13}, {"a": "tor", "x": 9, "y": 7, "z": 13}, {"a": "tor", "x": 9, "y": 8, "z": 13}, {"a": "nah", "x": 5, "y": 4, "z": 7}, {"a": "fern", "x": 10, "y": 4, "z": 7}]},
   treppe: {maske: 1, rolle: "treppe", gewicht: 0, marken: [{"a": "nah", "x": 7, "y": 4, "z": 9}, {"a": "fern", "x": 7, "y": 20, "z": 8}]}
 }

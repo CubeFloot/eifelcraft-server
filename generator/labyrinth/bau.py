@@ -282,7 +282,7 @@ def m_start(b):
     # erloschenes Portal in der Rueckwand
     b.box(5,F,13,10,F+6,13,'zier');b.box(6,F,13,9,F+5,13,'black_concrete')
     for x in(5,10): b.box(x,F,13,x,F+5,13,'saeule')
-    b.lampe(7,F+7,7,2);b.marke('start',7.99,F,10,yaw=180)
+    b.lampe(7,F+7,7,2);b.marke('start',7.5,F,10,yaw=180)
 def m_tor(b):
     saal(b,1,h=10);bewuchs(b,4)
     b.box(5,F,13,10,F+6,13,'zier');b.box(6,F,14,9,F+5,14,'obsidian')
