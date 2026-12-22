@@ -1,0 +1,39 @@
+[16:13:53] [INIT] KubeJS 2101.7.2-build.377; MC 2101 NeoForge
+[16:13:53] [INIT] Loaded plugins:
+[16:13:53] [INIT] - dev.latvian.mods.kubejs.plugin.builtin.BuiltinKubeJSPlugin
+[16:13:53] [INIT] - dev.latvian.mods.kubejs.integration.architectury.ArchitecturyIntegration
+[16:13:53] [INFO] server_scripts:blutmond.js#129: Loaded Java class 'net.minecraft.network.chat.Component'
+[16:13:53] [INFO] server_scripts:blutmond.js#1113: Loaded Java class 'net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent'
+[16:13:53] [INFO] server_scripts:blutmond.js#1120: Loaded Java class 'net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent'
+[16:13:53] [INFO] server_scripts:blutmond.js#1132: [Blutmond] Skript Version 2.2 geladen
+[16:13:53] [INFO] Loaded script server_scripts:blutmond.js in 0.071 s
+[16:13:53] [INFO] server_scripts:darkness.js#286: Loaded Java class 'net.neoforged.neoforge.event.level.BlockEvent$PortalSpawnEvent'
+[16:13:53] [INFO] Loaded script server_scripts:darkness.js in 0.012 s
+[16:13:53] [INFO] server_scripts:flugpferde.js#3504: Loaded Java class 'net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent'
+[16:13:53] [INFO] server_scripts:flugpferde.js#3578: Loaded Java class 'net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent'
+[16:13:53] [INFO] server_scripts:flugpferde.js#4369: [Flugpferd] Skript Version 7.8 geladen
+[16:13:53] [INFO] Loaded script server_scripts:flugpferde.js in 0.086 s
+[16:13:53] [INFO] Loaded script server_scripts:schattenlabyrinth.js in 0.006 s
+[16:13:53] [INFO] Loaded script server_scripts:schattenlabyrinth_daten.js in 0.002 s
+[16:13:53] [INFO] Loaded script server_scripts:schattensplitter.js in 0.002 s
+[16:13:53] [INFO] Loaded script server_scripts:schattenwelt.js in 0.032 s
+[16:13:53] [INFO] Loaded 7/7 KubeJS server scripts in 0.253 s with 0 errors and 0 warnings
+[16:13:56] [INFO] Processing recipes...
+[16:13:56] [INFO] Initializing recipe event...
+[16:13:56] [WARN] RecipeComponentValue.java#102: Failed to parse recipe 'modernfoundry:smeltery/sand_cast[minecraft:crafting_shapeless]' @ [ingredients][0]! Falling back to vanilla: Invalid component ingredients: ingredient[] - Component 'ingredient' is not allowed to be empty!
+[16:13:57] [WARN] RecipeComponentValue.java#102: Failed to parse recipe 'modernfoundry:smeltery/red_sand_cast[minecraft:crafting_shapeless]' @ [ingredients][0]! Falling back to vanilla: Invalid component ingredients: ingredient[] - Component 'ingredient' is not allowed to be empty!
+[16:13:57] [INFO] Found 5,624 recipes (skipped 939) in 393.4 ms
+[16:13:57] [INFO] Posted recipe events in 33 ms
+[16:13:57] [INFO] KubeJS modifications to recipe manager finished in 20.05 ms
+[16:13:57] [INFO] Added 11 recipes, removed 0 recipes, modified 0 recipes, with 0 failed recipes taking 740 ms in total
+[16:14:00] [INFO] Server resource reload complete!
+[16:14:08] [INFO] [Schattenwelt] Lade Vorhof und Tresor ...
+[16:14:09] [INFO] [Darkness] Skript Version 1.0 geladen
+[16:14:11] [INFO] [Schattenwelt] Vorhof und Friedhof stehen, Tresor bereit.
+[16:14:12] [INFO] [Schattenwelt] Instanz 1 geoeffnet: Portal test_1, Dungeon labyrinth, Platz 0 (Befehl)
+[16:14:12] [INFO] [Schattenwelt] Labyrinth Ring 1: wird gebaut ...
+[16:14:16] [INFO] [Schattenwelt] Instanz 1 aufgebaut (Versuch 1), 14 Bausteine, 17 Gegnerplaetze
+[16:14:25] [INFO] [Schattenwelt] Pruefung Tempel der Wurzeln: Bosstor nach 198 Schritten, Raeume 15 von 15 ok, 2066 Stellen
+[16:14:26] [INFO] [Schattenwelt] Instanz 1 zurueckgesetzt (befehl), kein Cooldown
+[16:14:26] [INFO] [Schattenwelt] Zurueckgesetzt: test_1, test_2 (ohne Cooldown, auch die Spieler-Cooldowns).
+[16:14:28] [INFO] [Schattenwelt] Platz 0 ist geraeumt
