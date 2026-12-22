@@ -1,77 +1,23 @@
-# Aufbau
-datapack list
+# Migration und Einzelteile
 schattenwelt aufbauen
-#warte 6
-# Labyrinthe aller Ringe bauen und ablaufen
+#warte 5
 schattenwelt labyrinth 1
 #warte 12
 schattenwelt pruefen
-schattenwelt labyrinth 2
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 3
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 4
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 5
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 6
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 7
-#warte 12
-schattenwelt pruefen
+execute in eifelcraft:schattenwelt as @e[type=minecraft:skeleton,limit=1] run data get entity @s HandItems
+execute in eifelcraft:schattenwelt as @e[type=minecraft:bogged,limit=1] run data get entity @s HandItems
+execute in eifelcraft:schattenwelt if entity @e[tag=sw_mob]
+execute in eifelcraft:schattenwelt run forceload add 300 300 340 340
+#warte 2
+execute in eifelcraft:schattenwelt run place template eifelcraft:labyrinth/jungle/tsaal 304 100 304
+execute in eifelcraft:schattenwelt run place template eifelcraft:labyrinth/jungle/kiste 320 100 304
+execute in eifelcraft:schattenwelt run data get block 311 103 311
+execute in eifelcraft:schattenwelt run data get block 327 105 316
 schattenwelt labyrinth 8
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 9
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 10
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 11
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 1
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 2
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 3
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 4
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 5
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 6
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 7
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 8
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 9
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 10
-#warte 12
-schattenwelt pruefen
-schattenwelt labyrinth 11
-#warte 12
+#warte 14
 schattenwelt pruefen
 schattenwelt reset alle
 #warte 12
 schattenwelt status
-execute in eifelcraft:schattenwelt run forceload query
 kubejs errors server
 kubejs errors startup
