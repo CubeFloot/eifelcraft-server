@@ -1,0 +1,13 @@
+{
+  "type": "eifelcraft:schattenwelt",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "eifelcraft:schatten",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Modrinth-Namen, je Zeile eine Mod. Abhaengigkeiten werden selbst nachgeladen.
+kubejs
+curios
+geckolib
+l_enders-cataclysm
+bosses-of-mass-destruction
+enhanced-celestials
+chunky

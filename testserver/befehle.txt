@@ -1,0 +1,13 @@
+# Grundzustand
+datapack list
+schattenwelt status
+darkness status
+blutmond status
+schattenwelt aufbauen
+#warte 6
+schattenwelt oeffnen test_1
+#warte 15
+schattenwelt status
+execute in eifelcraft:schattenwelt run execute if block 1031 64 1028 minecraft:air run say Dungeon-Boden FEHLT
+kubejs errors server
+kubejs errors startup

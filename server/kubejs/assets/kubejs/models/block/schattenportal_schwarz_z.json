@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/nether_portal_ew",
+  "textures": {
+    "particle": "kubejs:block/schattenportal_schwarz_z",
+    "portal": "kubejs:block/schattenportal_schwarz_z"
+  }
+}
