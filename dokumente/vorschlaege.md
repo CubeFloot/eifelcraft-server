@@ -1,10 +1,10 @@
 # EifelCraft: Vorschläge zur Bestätigung
 
-Stand: 22. Dezember 2026. Alles hier ist ein Vorschlag, nichts davon ist eingebaut. Aaron bestätigt oder lehnt je Punkt ab.
+Stand: 22. Dezember 2026. A bis C sind nicht eingebaut und warten auf Aarons Ja oder Nein je Punkt. D ist im Testpaket 1 vorläufig aktiv und lässt sich leicht zurücknehmen.
 
 ## A. Mods
 
-Alle Mods aus A1 und A2 wurden zusammen mit dem Pack ServerTestv0.4 auf dem automatischen Testserver gestartet: Start ohne Absturz, Schattenwelt funktioniert. Nicht geprüft sind Client, Optik, Leistung und Spielgefühl. Mod-Ordner heute 165 MB, danach 241 MB (Serverseite).
+Das Pack ServerTestv0.4 mit allen Mods aus A1 und ohne die aus A2 lief auf dem automatischen Testserver: Start ohne Absturz, Schattenwelt funktioniert. Nicht geprüft sind Client, Optik, Leistung und Spielgefühl. Mod-Ordner heute 165 MB, danach 241 MB (Serverseite).
 
 ### A1. Neu ins Pack
 
